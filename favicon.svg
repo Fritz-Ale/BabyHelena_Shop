@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+    <title>Baby Helena Shop</title>
+    <rect width="64" height="64" rx="12" fill="#d6336c"/>
+    <circle cx="46" cy="18" r="8" fill="#f2a900"/>
+    <path d="M16 42c3-12 10-18 20-18 5 0 9 2 12 5-2 12-10 19-22 19-4 0-7-2-10-6Z" fill="#ffffff"/>
+    <path d="M22 39c3 2 7 3 12 2" fill="none" stroke="#087f8c" stroke-width="4" stroke-linecap="round"/>
+</svg>
