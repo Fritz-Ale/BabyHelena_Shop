@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tienda online segura - Baby Helena Shop">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
+    <title>Baby Helena Shop - Tienda Online Segura</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Baby Helena Shop</h1>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                        <li><a href="#productos" class="nav-link">Productos</a></li>
+                        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Bienvenido a Baby Helena Shop</h2>
+                <p>Productos de calidad para tu bebé con la mejor seguridad y confianza</p>
+                <a href="#productos" class="btn btn-primary">Ver Productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="productos" class="products">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Somos una tienda comprometida con la calidad y seguridad de los productos para tu bebé. Contamos con más de 5 años de experiencia en el mercado chileno.</p>
+                    <p>Todos nuestros productos son certificados y cumplen con las normas de seguridad vigentes en Chile.</p>
+                </div>
+                <div class="security-badges">
+                    <div class="badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Pago Seguro</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-lock"></i>
+                        <span>SSL Certificado</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Webpay Plus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+56 9 1234 5678</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@babyhelena.cl</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Santiago, Chile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn btn-primary btn-checkout" onclick="proceedToCheckout()">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Finalizar Compra</h3>
+                <button class="close-modal" onclick="closeCheckout()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm" onsubmit="processPayment(event)">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo *</label>
+                        <input type="text" id="name" name="name" required 
+                               pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+" 
+                               title="Solo letras y espacios">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono *</label>
+                        <input type="tel" id="phone" name="phone" required 
+                               pattern="[0-9+]{9,15}" 
+                               title="Solo números, mínimo 9 dígitos">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Dirección de Entrega *</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">Ciudad *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="region">Región *</label>
+                        <select id="region" name="region" required>
+                            <option value="">Seleccione región</option>
+                            <option value="RM">Región Metropolitana</option>
+                            <option value="V">Valparaíso</option>
+                            <option value="BI">Biobío</option>
+                            <option value="ML">Maule</option>
+                            <option value="LA">La Araucanía</option>
+                            <option value="AN">Antofagasta</option>
+                            <option value="VS">Valparaíso</option>
+                            <option value="LR">Los Ríos</option>
+                            <option value="LL">Los Lagos</option>
+                            <option value="AT">Arica y Parinacota</option>
+                            <option value="TA">Tarapacá</option>
+                            <option value="CO">Coquimbo</option>
+                            <option value="LI">Libertador General Bernardo O'Higgins</option>
+                            <option value="NB">Ñuble</option>
+                            <option value="AI">Aysén del General Carlos Ibáñez del Campo</option>
+                            <option value="MA">Magallanes y de la Antártica Chilena</option>
+                        </select>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <h4>Método de Pago</h4>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="webpay" checked>
+                                <img src="https://www.transbankdevelopers.cl/wp-content/uploads/2021/06/webpay-plus.png" alt="Webpay Plus">
+                                <span>Webpay Plus</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="credit">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Tarjeta de Crédito</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="debit">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Tarjeta de Débito</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <h4>Resumen del Pedido</h4>
+                        <div id="orderSummary"></div>
+                        <div class="summary-total">
+                            <span>Total a Pagar:</span>
+                            <span id="checkoutTotal">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-lock"></i> Pagar de Forma Segura
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content modal-success">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>¡Pedido Exitoso!</h3>
+            <p>Tu pedido ha sido procesado correctamente.</p>
+            <p>Recibirás un correo de confirmación con los detalles.</p>
+            <p>Número de orden: <span id="orderNumber"></span></p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">
+                Continuar Comprando
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Baby Helena Shop</h4>
+                    <p>Tu tienda de confianza para productos de bebé.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Métodos de Pago</h4>
+                    <div class="payment-methods-footer">
+                        <img src="https://www.transbankdevelopers.cl/wp-content/uploads/2021/06/webpay-plus.png" alt="Webpay Plus">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Baby Helena Shop. Todos los derechos reservados.</p>
+                <p><i class="fas fa-shield-alt"></i> Sitio seguro con certificación SSL</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
