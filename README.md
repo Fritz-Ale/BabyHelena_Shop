@@ -7,9 +7,23 @@ Tienda estática de demostración para productos de bebé. Permite navegar un ca
 - Catálogo separado en `products.js` con categorías, stock demo, despacho referencial e imágenes remotas.
 - Carrito accesible con controles de cantidad, persistencia en `localStorage` y manejo de errores si el navegador bloquea almacenamiento.
 - Checkout demo con aviso visible de que no procesa pagos reales.
+- Cuentas demo para clientes nuevos e inicio de sesión para revisar pedidos asociados al email.
+- Acceso demo de dueño/administrador para editar banner, textos, fotos, productos, precios, stock y estados de pedidos.
 - Base preparada para enviar pedidos a un backend propio mediante `checkout.mode = "backend"` y `checkout.backendEndpoint`.
 - CSP más estricta, sin `unsafe-inline`, sin handlers inline y sin scripts externos de pago cargados en el frontend.
 - Render dinámico con DOM APIs para reducir uso innecesario de `innerHTML`.
+
+## Cuentas y panel administrador
+
+Todo el sistema de cuentas es demostrativo y guarda datos en `localStorage` del navegador.
+
+- Los clientes pueden crear cuenta e iniciar sesión para ver el estado de pedidos demo hechos con su email.
+- El dueño puede iniciar sesión con el acceso demo:
+  - Email: `admin@babyhelena.cl`
+  - Contraseña: `AdminDemo2026!`
+- El panel administrador permite modificar contenido visible de la página, agregar/eliminar productos, cambiar precios, stock, categorías, fotos y estados de pedidos.
+
+Para producción, reemplaza este flujo por autenticación real con backend, base de datos, roles, sesiones seguras y auditoría de cambios. No uses credenciales ni contraseñas reales en este frontend estático.
 
 ## Estado de pagos
 
@@ -31,7 +45,7 @@ BabyHelena_Shop/
 ├── index.html      # Estructura accesible y CSP
 ├── styles.css      # Diseño responsive y estados visuales
 ├── products.js     # Datos del catálogo, regiones y configuración demo
-├── script.js       # Carrito, filtros, checkout y accesibilidad
+├── script.js       # Carrito, filtros, cuentas demo, admin, checkout y accesibilidad
 └── README.md
 ```
 
