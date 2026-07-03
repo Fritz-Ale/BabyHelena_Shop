@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Catálogo demo de Baby Helena Shop con carrito, filtros y checkout estático preparado para backend.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
     <title>Baby Helena Shop - Catálogo Demo</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -23,6 +23,7 @@
                     <ul class="nav-list">
                         <li><a href="#inicio" class="nav-link">Inicio</a></li>
                         <li><a href="#productos" class="nav-link">Productos</a></li>
+                        <li><a href="#cuenta" class="nav-link">Cuenta</a></li>
                         <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
                         <li><a href="#contacto" class="nav-link">Contacto</a></li>
                     </ul>
@@ -38,11 +39,12 @@
 
     <main id="mainContent">
         <section id="inicio" class="hero" aria-labelledby="heroTitle">
+            <img class="hero-image" id="heroImage" src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1600&q=80" alt="Productos de bebé organizados sobre una superficie clara">
             <div class="container">
                 <div class="hero-content">
-                    <p class="eyebrow">Catálogo estático de demostración</p>
+                    <p class="eyebrow" id="heroEyebrow">Catálogo estático de demostración</p>
                     <h2 id="heroTitle">Baby Helena Shop</h2>
-                    <p>Explora productos referenciales para bebé, arma un carrito y prueba un checkout demo sin cargos reales.</p>
+                    <p id="heroText">Explora productos referenciales para bebé, arma un carrito y prueba un checkout demo sin cargos reales.</p>
                     <a href="#productos" class="btn btn-primary">Ver productos</a>
                 </div>
             </div>
@@ -90,6 +92,223 @@
             </div>
         </section>
 
+        <section id="cuenta" class="account" aria-labelledby="accountTitle">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Clientes y administración</p>
+                    <h2 class="section-title" id="accountTitle">Cuenta y panel de administración</h2>
+                </div>
+
+                <p class="demo-alert">
+                    Las cuentas de esta versión se guardan solo en este navegador. Para clientes reales, estados de compra seguros y panel privado se necesita backend con autenticación.
+                </p>
+
+                <div class="account-access" id="accountAccess">
+                    <article class="account-card">
+                        <h3>Crear cuenta de cliente</h3>
+                        <p>Para clientes nuevos que quieran revisar el estado demo de sus compras.</p>
+                        <form id="customerRegisterForm" class="stacked-form">
+                            <div class="form-group">
+                                <label for="registerName">Nombre completo *</label>
+                                <input type="text" id="registerName" name="name" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerEmail">Email *</label>
+                                <input type="email" id="registerEmail" name="email" autocomplete="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerPassword">Contraseña demo *</label>
+                                <input type="password" id="registerPassword" name="password" autocomplete="new-password" minlength="6" required>
+                            </div>
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-user-plus" aria-hidden="true"></i>
+                                Crear cuenta
+                            </button>
+                        </form>
+                    </article>
+
+                    <article class="account-card">
+                        <h3>Inicio de sesión cliente</h3>
+                        <p>Ingresa para ver tus pedidos demo asociados al correo.</p>
+                        <form id="customerLoginForm" class="stacked-form">
+                            <div class="form-group">
+                                <label for="customerLoginEmail">Email *</label>
+                                <input type="email" id="customerLoginEmail" name="email" autocomplete="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerLoginPassword">Contraseña *</label>
+                                <input type="password" id="customerLoginPassword" name="password" autocomplete="current-password" required>
+                            </div>
+                            <button class="btn btn-secondary" type="submit">
+                                <i class="fas fa-right-to-bracket" aria-hidden="true"></i>
+                                Iniciar sesión
+                            </button>
+                        </form>
+                    </article>
+
+                    <article class="account-card account-card-admin">
+                        <h3>Dueño / administrador</h3>
+                        <p>Acceso demo para editar banner, textos, fotos y productos desde esta misma página.</p>
+                        <p class="field-help">Demo local: admin@babyhelena.cl / AdminDemo2026!</p>
+                        <form id="adminLoginForm" class="stacked-form">
+                            <div class="form-group">
+                                <label for="adminEmail">Email administrador *</label>
+                                <input type="email" id="adminEmail" name="email" autocomplete="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminPassword">Contraseña administrador *</label>
+                                <input type="password" id="adminPassword" name="password" autocomplete="current-password" required>
+                            </div>
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>
+                                Entrar al panel
+                            </button>
+                        </form>
+                    </article>
+                </div>
+
+                <div class="account-dashboard" id="accountDashboard" hidden>
+                    <div class="dashboard-header">
+                        <div>
+                            <h3 id="currentSessionTitle">Sesión activa</h3>
+                            <p id="currentSessionMeta"></p>
+                        </div>
+                        <button class="btn btn-secondary" id="logoutButton" type="button">
+                            <i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                            Cerrar sesión
+                        </button>
+                    </div>
+
+                    <div id="customerDashboard" class="dashboard-panel" hidden>
+                        <h4>Estado de tus compras</h4>
+                        <div id="customerOrdersList" class="orders-list" aria-live="polite"></div>
+                    </div>
+
+                    <div id="adminPanel" class="admin-panel" hidden>
+                        <h4>Panel de administrador demo</h4>
+                        <p class="field-help">Los cambios se guardan en este navegador. Para que todos los clientes los vean, conecta un backend o CMS real.</p>
+
+                        <div class="admin-grid">
+                            <form id="siteContentForm" class="admin-form">
+                                <h5>Editar interfaz</h5>
+                                <div class="form-group">
+                                    <label for="adminHeroEyebrow">Etiqueta del banner</label>
+                                    <input type="text" id="adminHeroEyebrow" name="heroEyebrow">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminHeroTitle">Título del banner</label>
+                                    <input type="text" id="adminHeroTitle" name="heroTitle">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminHeroText">Texto del banner</label>
+                                    <textarea id="adminHeroText" name="heroText" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminHeroImage">URL foto banner</label>
+                                    <input type="url" id="adminHeroImage" name="heroImage">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminHeroImageAlt">Texto alternativo banner</label>
+                                    <input type="text" id="adminHeroImageAlt" name="heroImageAlt">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminAboutIntro">Texto sobre nosotros 1</label>
+                                    <textarea id="adminAboutIntro" name="aboutIntro" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminAboutDetail">Texto sobre nosotros 2</label>
+                                    <textarea id="adminAboutDetail" name="aboutDetail" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminContactLocation">Ubicación/cobertura</label>
+                                    <input type="text" id="adminContactLocation" name="contactLocation">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminContactEmail">Correo de contacto</label>
+                                    <input type="text" id="adminContactEmail" name="contactEmail">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminContactPhone">Teléfono/WhatsApp</label>
+                                    <input type="text" id="adminContactPhone" name="contactPhone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminFooterText">Texto del footer</label>
+                                    <input type="text" id="adminFooterText" name="footerText">
+                                </div>
+                                <div class="form-actions-inline">
+                                    <button class="btn btn-primary" type="submit">Guardar interfaz</button>
+                                    <button class="btn btn-secondary" type="button" id="resetSiteContent">Restaurar textos</button>
+                                </div>
+                            </form>
+
+                            <form id="adminProductForm" class="admin-form">
+                                <h5>Editar productos</h5>
+                                <div class="form-group">
+                                    <label for="adminProductSelect">Producto existente</label>
+                                    <select id="adminProductSelect" name="productSelect"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminProductName">Nombre *</label>
+                                    <input type="text" id="adminProductName" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminProductDescription">Descripción *</label>
+                                    <textarea id="adminProductDescription" name="description" rows="3" required></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="adminProductPrice">Precio CLP *</label>
+                                        <input type="number" id="adminProductPrice" name="price" min="0" step="10" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adminProductStock">Stock *</label>
+                                        <input type="number" id="adminProductStock" name="stock" min="0" step="1" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="adminProductCategory">Categoría *</label>
+                                        <select id="adminProductCategory" name="category" required></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adminProductDelivery">Despacho *</label>
+                                        <select id="adminProductDelivery" name="delivery" required>
+                                            <option value="rm">RM 2-4 días</option>
+                                            <option value="regional">Regiones 4-7 días</option>
+                                            <option value="pickup">Retiro coordinado</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminProductImage">URL foto producto *</label>
+                                    <input type="url" id="adminProductImage" name="image" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminProductImageAlt">Texto alternativo foto *</label>
+                                    <input type="text" id="adminProductImageAlt" name="imageAlt" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminProductPolicy">Política / nota</label>
+                                    <textarea id="adminProductPolicy" name="policy" rows="2"></textarea>
+                                </div>
+                                <div class="form-actions-inline">
+                                    <button class="btn btn-primary" type="submit">Guardar producto</button>
+                                    <button class="btn btn-secondary" type="button" id="newProductButton">Nuevo producto</button>
+                                    <button class="btn btn-danger" type="button" id="deleteProductButton">Eliminar seleccionado</button>
+                                </div>
+                                <button class="btn btn-secondary btn-full" type="button" id="resetProductsButton">Restaurar productos demo</button>
+                            </form>
+                        </div>
+
+                        <div class="dashboard-panel">
+                            <h5>Pedidos demo</h5>
+                            <div id="adminOrdersList" class="orders-list" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="policies" aria-labelledby="policiesTitle">
             <div class="container">
                 <div class="section-heading">
@@ -125,8 +344,8 @@
                 </div>
                 <div class="about-content">
                     <div class="about-text">
-                        <p>Esta versión es una tienda estática de demostración para validar catálogo, carrito, accesibilidad y experiencia de compra.</p>
-                        <p>No afirma certificaciones, pagos reales ni stock operativo. Para producción faltan datos comerciales oficiales, inventario real y backend de pagos.</p>
+                        <p id="aboutIntro">Esta versión es una tienda estática de demostración para validar catálogo, carrito, accesibilidad y experiencia de compra.</p>
+                        <p id="aboutDetail">No afirma certificaciones, pagos reales ni stock operativo. Para producción faltan datos comerciales oficiales, inventario real y backend de pagos.</p>
                     </div>
                     <div class="security-badges" aria-label="Mejoras técnicas incluidas">
                         <div class="badge">
@@ -156,15 +375,15 @@
                     <div class="contact-info">
                         <div class="contact-item">
                             <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                            <span>Santiago, Chile. Cobertura final por configurar.</span>
+                            <span id="contactLocation">Santiago, Chile. Cobertura final por configurar.</span>
                         </div>
                         <div class="contact-item">
                             <i class="fas fa-envelope" aria-hidden="true"></i>
-                            <span>Correo oficial no configurado para esta demo.</span>
+                            <span id="contactEmail">Correo oficial no configurado para esta demo.</span>
                         </div>
                         <div class="contact-item">
                             <i class="fas fa-phone" aria-hidden="true"></i>
-                            <span>Teléfono oficial no configurado para esta demo.</span>
+                            <span id="contactPhone">Teléfono oficial no configurado para esta demo.</span>
                         </div>
                     </div>
                 </div>
@@ -302,13 +521,14 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h4>Baby Helena Shop</h4>
-                    <p>Catálogo demo para una tienda de productos de bebé.</p>
+                    <p id="footerText">Catálogo demo para una tienda de productos de bebé.</p>
                 </div>
                 <div class="footer-section">
                     <h4>Enlaces</h4>
                     <ul>
                         <li><a href="#inicio">Inicio</a></li>
                         <li><a href="#productos">Productos</a></li>
+                        <li><a href="#cuenta">Cuenta</a></li>
                         <li><a href="#nosotros">Nosotros</a></li>
                         <li><a href="#contacto">Contacto</a></li>
                     </ul>

@@ -34,6 +34,20 @@
         note: "Tarifa demo. En producción debe calcularse y confirmarse desde el backend."
     };
 
+    const site = {
+        heroEyebrow: "Catálogo estático de demostración",
+        heroTitle: "Baby Helena Shop",
+        heroText: "Explora productos referenciales para bebé, arma un carrito y prueba un checkout demo sin cargos reales.",
+        heroImage: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1600&q=80",
+        heroImageAlt: "Productos de bebé organizados sobre una superficie clara",
+        aboutIntro: "Esta versión es una tienda estática de demostración para validar catálogo, carrito, accesibilidad y experiencia de compra.",
+        aboutDetail: "No afirma certificaciones, pagos reales ni stock operativo. Para producción faltan datos comerciales oficiales, inventario real y backend de pagos.",
+        contactLocation: "Santiago, Chile. Cobertura final por configurar.",
+        contactEmail: "Correo oficial no configurado para esta demo.",
+        contactPhone: "Teléfono oficial no configurado para esta demo.",
+        footerText: "Catálogo demo para una tienda de productos de bebé."
+    };
+
     const products = [
         {
             id: 1,
@@ -137,6 +151,7 @@
         categories,
         regions,
         shipping,
+        site,
         products,
         checkout: {
             mode: "demo",
