@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tienda online segura - Baby Helena Shop">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
-    <title>Baby Helena Shop - Tienda Online Segura</title>
+    <meta name="description" content="Catálogo demo de Baby Helena Shop con carrito, filtros y checkout estático preparado para backend.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
+    <title>Baby Helena Shop - Catálogo Demo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Header -->
+    <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
+
     <header class="header">
         <div class="container">
             <div class="header-content">
@@ -25,198 +27,255 @@
                         <li><a href="#contacto" class="nav-link">Contacto</a></li>
                     </ul>
                 </nav>
-                <div class="cart-icon" onclick="toggleCart()">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-count" id="cartCount">0</span>
-                </div>
+                <button class="cart-icon" id="cartToggle" type="button" aria-label="Abrir carrito" aria-controls="cartSidebar" aria-expanded="false">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+                    <span class="sr-only" id="cartCountText">0 productos en el carrito</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2>Bienvenido a Baby Helena Shop</h2>
-                <p>Productos de calidad para tu bebé con la mejor seguridad y confianza</p>
-                <a href="#productos" class="btn btn-primary">Ver Productos</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section id="productos" class="products">
-        <div class="container">
-            <h2 class="section-title">Nuestros Productos</h2>
-            <div class="products-grid" id="productsGrid">
-                <!-- Products will be loaded dynamically -->
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="nosotros" class="about">
-        <div class="container">
-            <h2 class="section-title">Sobre Nosotros</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Somos una tienda comprometida con la calidad y seguridad de los productos para tu bebé. Contamos con más de 5 años de experiencia en el mercado chileno.</p>
-                    <p>Todos nuestros productos son certificados y cumplen con las normas de seguridad vigentes en Chile.</p>
-                </div>
-                <div class="security-badges">
-                    <div class="badge">
-                        <i class="fas fa-shield-alt"></i>
-                        <span>Pago Seguro</span>
-                    </div>
-                    <div class="badge">
-                        <i class="fas fa-lock"></i>
-                        <span>SSL Certificado</span>
-                    </div>
-                    <div class="badge">
-                        <i class="fas fa-credit-card"></i>
-                        <span>Webpay Plus</span>
-                    </div>
+    <main id="mainContent">
+        <section id="inicio" class="hero" aria-labelledby="heroTitle">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="eyebrow">Catálogo estático de demostración</p>
+                    <h2 id="heroTitle">Baby Helena Shop</h2>
+                    <p>Explora productos referenciales para bebé, arma un carrito y prueba un checkout demo sin cargos reales.</p>
+                    <a href="#productos" class="btn btn-primary">Ver productos</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contacto" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+56 9 1234 5678</span>
+        <section id="productos" class="products" aria-labelledby="productsTitle">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Compra referencial</p>
+                    <h2 class="section-title" id="productsTitle">Productos</h2>
+                </div>
+
+                <form class="product-filters" id="productFilters" role="search" aria-label="Filtrar productos">
+                    <div class="filter-group filter-search">
+                        <label for="searchInput">Buscar</label>
+                        <input type="search" id="searchInput" name="search" autocomplete="off" placeholder="Body, manta, cuna...">
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>contacto@babyhelena.cl</span>
+                    <div class="filter-group">
+                        <label for="categoryFilter">Categoría</label>
+                        <select id="categoryFilter" name="category">
+                            <option value="all">Todas</option>
+                        </select>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Santiago, Chile</span>
+                    <div class="filter-group">
+                        <label for="deliveryFilter">Despacho</label>
+                        <select id="deliveryFilter" name="delivery">
+                            <option value="all">Todos</option>
+                            <option value="rm">RM 2-4 días</option>
+                            <option value="regional">Regiones 4-7 días</option>
+                            <option value="pickup">Retiro coordinado</option>
+                        </select>
+                    </div>
+                    <label class="stock-toggle">
+                        <input type="checkbox" id="stockFilter" name="stock" checked>
+                        <span>Solo con stock</span>
+                    </label>
+                    <button class="btn btn-secondary" type="button" id="clearFilters">
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                        Limpiar
+                    </button>
+                </form>
+
+                <p class="products-status" id="productsStatus" aria-live="polite"></p>
+                <div class="products-grid" id="productsGrid" role="list" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="policies" aria-labelledby="policiesTitle">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Información antes de comprar</p>
+                    <h2 class="section-title" id="policiesTitle">Stock, despacho y cambios</h2>
+                </div>
+
+                <div class="policy-grid">
+                    <article class="policy-item">
+                        <i class="fas fa-box-open" aria-hidden="true"></i>
+                        <h3>Stock referencial</h3>
+                        <p>Las unidades visibles son datos demo. En producción deben sincronizarse con inventario real antes de cobrar.</p>
+                    </article>
+                    <article class="policy-item">
+                        <i class="fas fa-truck" aria-hidden="true"></i>
+                        <h3>Despacho configurable</h3>
+                        <p>El resumen calcula una tarifa demo por región. Reemplázala por reglas reales desde el backend.</p>
+                    </article>
+                    <article class="policy-item">
+                        <i class="fas fa-rotate" aria-hidden="true"></i>
+                        <h3>Cambios y devoluciones</h3>
+                        <p>Define plazos, condiciones sanitarias y canales oficiales antes de publicar la tienda.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="about" aria-labelledby="aboutTitle">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Transparencia</p>
+                    <h2 class="section-title" id="aboutTitle">Sobre esta tienda</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Esta versión es una tienda estática de demostración para validar catálogo, carrito, accesibilidad y experiencia de compra.</p>
+                        <p>No afirma certificaciones, pagos reales ni stock operativo. Para producción faltan datos comerciales oficiales, inventario real y backend de pagos.</p>
+                    </div>
+                    <div class="security-badges" aria-label="Mejoras técnicas incluidas">
+                        <div class="badge">
+                            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                            <span>CSP sin JavaScript inline</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-universal-access" aria-hidden="true"></i>
+                            <span>Flujos accesibles</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-code-branch" aria-hidden="true"></i>
+                            <span>Base para backend</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Cart Sidebar -->
-    <div class="cart-sidebar" id="cartSidebar">
+        <section id="contacto" class="contact" aria-labelledby="contactTitle">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Datos comerciales</p>
+                    <h2 class="section-title" id="contactTitle">Contacto</h2>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>Santiago, Chile. Cobertura final por configurar.</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span>Correo oficial no configurado para esta demo.</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span>Teléfono oficial no configurado para esta demo.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+    <aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
         <div class="cart-header">
-            <h3>Carrito de Compras</h3>
-            <button class="close-cart" onclick="toggleCart()">
-                <i class="fas fa-times"></i>
+            <h3 id="cartTitle">Carrito de compras</h3>
+            <button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito">
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
         </div>
-        <div class="cart-items" id="cartItems">
-            <!-- Cart items will be loaded dynamically -->
-        </div>
+        <div class="cart-items" id="cartItems" aria-live="polite"></div>
         <div class="cart-footer">
             <div class="cart-total">
-                <span>Total:</span>
+                <span>Subtotal:</span>
                 <span id="cartTotal">$0</span>
             </div>
-            <button class="btn btn-primary btn-checkout" onclick="proceedToCheckout()">
-                Proceder al Pago
+            <p class="cart-note">El despacho se estima en el checkout demo.</p>
+            <button class="btn btn-primary btn-checkout" id="checkoutButton" type="button">
+                Continuar al checkout demo
             </button>
         </div>
-    </div>
+    </aside>
 
-    <!-- Checkout Modal -->
-    <div class="modal" id="checkoutModal">
-        <div class="modal-content">
+    <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-describedby="checkoutHelp" aria-hidden="true" tabindex="-1">
+        <div class="modal-content" role="document">
             <div class="modal-header">
-                <h3>Finalizar Compra</h3>
-                <button class="close-modal" onclick="closeCheckout()">
-                    <i class="fas fa-times"></i>
+                <h3 id="checkoutTitle">Checkout demo</h3>
+                <button class="close-modal" id="closeCheckout" type="button" aria-label="Cerrar checkout">
+                    <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <form id="checkoutForm" onsubmit="processPayment(event)">
+                <p class="demo-alert" id="checkoutHelp">
+                    Esta tienda no procesa pagos reales. Para Webpay se requiere un backend que cree y confirme transacciones con credenciales del servidor.
+                </p>
+                <div class="form-error" id="formError" role="alert" tabindex="-1" hidden></div>
+
+                <form id="checkoutForm" novalidate>
                     <div class="form-group">
                         <label for="name">Nombre Completo *</label>
                         <input type="text" id="name" name="name" required 
                                pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+" 
-                               title="Solo letras y espacios">
+                               title="Solo letras y espacios"
+                               autocomplete="name">
                     </div>
                     <div class="form-group">
                         <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" required autocomplete="email">
                     </div>
                     <div class="form-group">
                         <label for="phone">Teléfono *</label>
                         <input type="tel" id="phone" name="phone" required 
-                               pattern="[0-9+]{9,15}" 
-                               title="Solo números, mínimo 9 dígitos">
+                               pattern="(\+?56)?9[0-9]{8}"
+                               title="Usa +569XXXXXXXX, 569XXXXXXXX o 9XXXXXXXX"
+                               autocomplete="tel"
+                               inputmode="tel"
+                               aria-describedby="phoneHelp">
+                        <p class="field-help" id="phoneHelp">Formato chileno: +569XXXXXXXX, 569XXXXXXXX o 9XXXXXXXX.</p>
                     </div>
                     <div class="form-group">
                         <label for="address">Dirección de Entrega *</label>
-                        <input type="text" id="address" name="address" required>
+                        <input type="text" id="address" name="address" required autocomplete="street-address">
                     </div>
                     <div class="form-group">
                         <label for="city">Ciudad *</label>
-                        <input type="text" id="city" name="city" required>
+                        <input type="text" id="city" name="city" required autocomplete="address-level2">
                     </div>
                     <div class="form-group">
                         <label for="region">Región *</label>
-                        <select id="region" name="region" required>
-                            <option value="">Seleccione región</option>
-                            <option value="RM">Región Metropolitana</option>
-                            <option value="V">Valparaíso</option>
-                            <option value="BI">Biobío</option>
-                            <option value="ML">Maule</option>
-                            <option value="LA">La Araucanía</option>
-                            <option value="AN">Antofagasta</option>
-                            <option value="VS">Valparaíso</option>
-                            <option value="LR">Los Ríos</option>
-                            <option value="LL">Los Lagos</option>
-                            <option value="AT">Arica y Parinacota</option>
-                            <option value="TA">Tarapacá</option>
-                            <option value="CO">Coquimbo</option>
-                            <option value="LI">Libertador General Bernardo O'Higgins</option>
-                            <option value="NB">Ñuble</option>
-                            <option value="AI">Aysén del General Carlos Ibáñez del Campo</option>
-                            <option value="MA">Magallanes y de la Antártica Chilena</option>
-                        </select>
+                        <select id="region" name="region" required autocomplete="address-level1"></select>
                     </div>
                     
-                    <div class="payment-methods">
-                        <h4>Método de Pago</h4>
+                    <fieldset class="payment-methods">
+                        <legend>Método de pago demo</legend>
                         <div class="payment-options">
                             <label class="payment-option">
                                 <input type="radio" name="payment" value="webpay" checked>
-                                <img src="https://www.transbankdevelopers.cl/wp-content/uploads/2021/06/webpay-plus.png" alt="Webpay Plus">
-                                <span>Webpay Plus</span>
+                                <span class="payment-visual"><i class="fas fa-credit-card" aria-hidden="true"></i></span>
+                                <span>Webpay vía backend</span>
                             </label>
                             <label class="payment-option">
-                                <input type="radio" name="payment" value="credit">
-                                <i class="fas fa-credit-card"></i>
-                                <span>Tarjeta de Crédito</span>
+                                <input type="radio" name="payment" value="transfer">
+                                <span class="payment-visual"><i class="fas fa-building-columns" aria-hidden="true"></i></span>
+                                <span>Transferencia</span>
                             </label>
                             <label class="payment-option">
-                                <input type="radio" name="payment" value="debit">
-                                <i class="fas fa-credit-card"></i>
-                                <span>Tarjeta de Débito</span>
+                                <input type="radio" name="payment" value="manual">
+                                <span class="payment-visual"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
+                                <span>Confirmación manual</span>
                             </label>
                         </div>
-                    </div>
+                    </fieldset>
 
                     <div class="order-summary">
                         <h4>Resumen del Pedido</h4>
                         <div id="orderSummary"></div>
                         <div class="summary-total">
-                            <span>Total a Pagar:</span>
+                            <span>Total demo:</span>
                             <span id="checkoutTotal">$0</span>
                         </div>
                     </div>
 
                     <div class="form-actions">
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-lock"></i> Pagar de Forma Segura
+                            <i class="fas fa-flask" aria-hidden="true"></i>
+                            Simular pedido
                         </button>
                     </div>
                 </form>
@@ -224,29 +283,26 @@
         </div>
     </div>
 
-    <!-- Success Modal -->
-    <div class="modal" id="successModal">
-        <div class="modal-content modal-success">
+    <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true" tabindex="-1">
+        <div class="modal-content modal-success" role="document">
             <div class="success-icon">
-                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
             </div>
-            <h3>¡Pedido Exitoso!</h3>
-            <p>Tu pedido ha sido procesado correctamente.</p>
-            <p>Recibirás un correo de confirmación con los detalles.</p>
-            <p>Número de orden: <span id="orderNumber"></span></p>
-            <button class="btn btn-primary" onclick="closeSuccessModal()">
-                Continuar Comprando
+            <h3 id="successTitle">Pedido demo registrado</h3>
+            <p id="successMessage">No se realizó ningún cargo real.</p>
+            <p>Número de orden demo: <span id="orderNumber"></span></p>
+            <button class="btn btn-primary" id="closeSuccess" type="button">
+                Continuar comprando
             </button>
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
                     <h4>Baby Helena Shop</h4>
-                    <p>Tu tienda de confianza para productos de bebé.</p>
+                    <p>Catálogo demo para una tienda de productos de bebé.</p>
                 </div>
                 <div class="footer-section">
                     <h4>Enlaces</h4>
@@ -258,21 +314,23 @@
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Métodos de Pago</h4>
+                    <h4>Pagos</h4>
                     <div class="payment-methods-footer">
-                        <img src="https://www.transbankdevelopers.cl/wp-content/uploads/2021/06/webpay-plus.png" alt="Webpay Plus">
-                        <i class="fab fa-cc-visa"></i>
-                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fas fa-flask" aria-hidden="true"></i>
+                        <span>Modo demo. Webpay requiere backend.</span>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Baby Helena Shop. Todos los derechos reservados.</p>
-                <p><i class="fas fa-shield-alt"></i> Sitio seguro con certificación SSL</p>
+                <p>&copy; 2026 Baby Helena Shop. Demo estática.</p>
+                <p><i class="fas fa-shield-alt" aria-hidden="true"></i> CSP estricta sin handlers inline.</p>
             </div>
         </div>
     </footer>
 
+    <div class="notification-region" id="notificationRegion" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="products.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
